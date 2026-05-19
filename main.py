@@ -1,27 +1,14 @@
-def bereken_prijs(aantal, prijs_per_stuk):
-  return aantal * prijs_per_stuk
+lijst1 = []
 
-snack = input("Wat is je favoriete snack? ")
-prijs_snack = float(input("Wat kost deze snack? "))
+for i in range(5):
+    waarde = int(input(f"Voer waarde {i + 1} in: "))
+    lijst1.append(waarde)
 
-drankje = input("Wat is je favoriete drankje? ")
-prijs_drankje = float(input("Wat kost dit drankje? "))
+lijst2 = [11, 9, 19, 13, 17]
 
-producten = [(snack, prijs_snack), (drankje, prijs_drankje)]
+lijst1.extend(lijst2)
 
-while True:
-  aantal = int(input("Hoeveel combo's wil je? "))
-  if aantal > 0:
-      break
-  else:
-      print("Voer een geldig aantal in (groter dan 0).")
+lijst1.sort()
 
-totaal = bereken_prijs(aantal, prijs_snack + prijs_drankje)
-
-if totaal > 20:
-  korting = totaal * 0.10
-  totaal -= korting
-  print("Je krijgt 10% korting!")
-
-print("Bestelling:", producten)
-print("Totaalprijs: €", round(totaal, 2))
+for getal in lijst1:
+    print(getal)
